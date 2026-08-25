@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ============ SEO ============ -->
+  <title>[[NOMBRE DEL EMPRENDIMIENTO]] — Chipá casero en Bahía Blanca</title>
+  <meta name="description" content="Chipá casero recién horneado en Bahía Blanca. Sin TACC, hecho con almidón de mandioca y queso de verdad. Pedí por WhatsApp y retiralo o te lo llevamos.">
+  <meta name="keywords" content="chipá, chipa casero, sin TACC, Bahía Blanca, panadería artesanal, almidón de mandioca">
+  <meta name="author" content="[[NOMBRE DEL EMPRENDIMIENTO]]">
+
+  <!-- ============ Open Graph (WhatsApp / redes) ============ -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:title" content="[[NOMBRE DEL EMPRENDIMIENTO]] — Chipá casero en Bahía Blanca">
+  <meta property="og:description" content="Chipá casero recién horneado, sin TACC. Pedí por WhatsApp y retiralo o te lo llevamos en Bahía Blanca.">
+  <!-- REEMPLAZAR: URL real del sitio cuando esté en Cloudflare Pages -->
+  <meta property="og:url" content="[[https://tusitio.pages.dev]]">
+  <!-- REEMPLAZAR: imagen real de 1200x630 para la preview al compartir -->
+  <meta property="og:image" content="[[https://tusitio.pages.dev/og-image.jpg]]">
+
+  <!-- ============ Tipografías (Google Fonts) ============ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ==================================================
+       HEADER (sticky)
+       ================================================== -->
+  <header class="header" id="header">
+    <div class="header__inner container">
+      <a href="#hero" class="header__logo js-site-name">[[NOMBRE DEL EMPRENDIMIENTO]]</a>
+
+      <nav class="header__nav" aria-label="Navegación principal">
+        <a href="#producto">El chipá</a>
+        <a href="#precios">Precios</a>
+        <a href="#como-comprar">Cómo comprar</a>
+        <a href="#donde">Dónde</a>
+      </nav>
+
+      <a href="#" class="btn btn--primary btn--small js-wa-link">Pedí por WhatsApp</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ==================================================
+         HERO
+         ================================================== -->
+    <section class="hero" id="hero">
+      <div class="hero__inner container">
+        <div class="hero__text">
+          <h1 class="hero__title">Chipá casero, calentito y <span class="hero__highlight">sin TACC</span></h1>
+          <p class="hero__subtitle">[[Hecho en Bahía Blanca con almidón de mandioca y queso de verdad. Recién salido del horno, directo a tu mesa.]]</p>
+          <div class="hero__actions">
+            <a href="#" class="btn btn--primary js-wa-link">Pedí por WhatsApp</a>
+            <a href="#precios" class="btn btn--secondary">Ver precios</a>
+          </div>
+        </div>
+
+        <!-- REEMPLAZAR: foto principal del hero. Sustituir este <div> por
+             <img src="..." alt="Chipá recién horneado" class="hero__photo">
+             (aspect-ratio 4/5, se recomienda mínimo 800x1000px) -->
+        <div class="hero__photo img-placeholder img-placeholder--hero">
+          <span>FOTO: canasta de chipás recién horneados</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================
+         PRODUCTO / INGREDIENTES
+         ================================================== -->
+    <section class="section producto" id="producto">
+      <div class="container">
+        <p class="section__eyebrow reveal">Qué lleva</p>
+        <h2 class="section__title reveal">Pocos ingredientes, todos de verdad</h2>
+        <p class="section__lead reveal">[[Sin premezclas ni conservantes. La receta de siempre, amasada a mano el mismo día que la recibís.]]</p>
+
+        <div class="cards-grid cards-grid--4">
+          <article class="card reveal">
+            <span class="card__icon" aria-hidden="true">🌾</span>
+            <h3 class="card__title">Almidón de mandioca</h3>
+            <p class="card__text">[[La base del chipá auténtico. Naturalmente libre de gluten, le da esa textura elástica por dentro y crocante por fuera.]]</p>
+          </article>
+
+          <article class="card reveal">
+            <span class="card__icon" aria-hidden="true">🧀</span>
+            <h3 class="card__title">Queso de verdad</h3>
+            <p class="card__text">[[Usamos queso semiduro en cantidad generosa. Nada de saborizantes: el sabor lo pone el queso.]]</p>
+          </article>
+
+          <article class="card reveal">
+            <span class="card__icon" aria-hidden="true">🥚</span>
+            <h3 class="card__title">Huevo y manteca</h3>
+            <p class="card__text">[[Huevos frescos y manteca, como se hace en casa. Por eso quedan dorados y tiernos.]]</p>
+          </article>
+
+          <article class="card reveal">
+            <span class="card__icon" aria-hidden="true">✅</span>
+            <h3 class="card__title">100% sin TACC</h3>
+            <p class="card__text">[[El chipá es naturalmente libre de gluten. Apto para celíacos: elaborado sin harina de trigo, avena, cebada ni centeno.]]</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================
+         PRECIOS
+         ================================================== -->
+    <section class="section precios" id="precios">
+      <div class="container">
+        <p class="section__eyebrow reveal">Precios</p>
+        <h2 class="section__title reveal">Elegí tu pack</h2>
+        <p class="section__lead reveal">[[Todos los packs se hornean el día de la entrega. Encargá con un día de anticipación.]]</p>
+
+        <div class="cards-grid cards-grid--3">
+          <article class="card price-card reveal">
+            <h3 class="price-card__name js-pack-name" data-pack="mediaDocena">[[Media docena]]</h3>
+            <p class="price-card__price js-pack-price" data-pack="mediaDocena">[[$ 3.500]]</p>
+            <ul class="price-card__features">
+              <li>[[6 chipás grandes]]</li>
+              <li>[[Recién horneados]]</li>
+              <li>[[Ideal para la merienda]]</li>
+            </ul>
+            <a href="#" class="btn btn--secondary btn--block js-wa-link" data-pack="mediaDocena">Pedir este pack</a>
+          </article>
+
+          <article class="card price-card price-card--featured reveal">
+            <span class="price-card__tag">Más pedido</span>
+            <h3 class="price-card__name js-pack-name" data-pack="docena">[[Docena]]</h3>
+            <p class="price-card__price js-pack-price" data-pack="docena">[[$ 6.500]]</p>
+            <ul class="price-card__features">
+              <li>[[12 chipás grandes]]</li>
+              <li>[[Recién horneados]]</li>
+              <li>[[Alcanza para compartir]]</li>
+              <li>[[Entrega sin cargo en zona centro]]</li>
+            </ul>
+            <a href="#" class="btn btn--dark btn--block js-wa-link" data-pack="docena">Pedir este pack</a>
+          </article>
+
+          <article class="card price-card reveal">
+            <h3 class="price-card__name js-pack-name" data-pack="familiar">[[Pack familiar]]</h3>
+            <p class="price-card__price js-pack-price" data-pack="familiar">[[$ 12.000]]</p>
+            <ul class="price-card__features">
+              <li>[[24 chipás grandes]]</li>
+              <li>[[Recién horneados]]</li>
+              <li>[[Para eventos y juntadas]]</li>
+              <li>[[10% de descuento incluido]]</li>
+            </ul>
+            <a href="#" class="btn btn--secondary btn--block js-wa-link" data-pack="familiar">Pedir este pack</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================
+         CÓMO COMPRAR
+         ================================================== -->
+    <section class="section como-comprar" id="como-comprar">
+      <div class="container">
+        <p class="section__eyebrow reveal">Cómo comprar</p>
+        <h2 class="section__title reveal">Pedir es así de fácil</h2>
+
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step__number">1</span>
+            <h3 class="step__title">Elegí tu pack</h3>
+            <p class="step__text">[[Media docena, docena o pack familiar. Mirá los precios acá arriba.]]</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__number">2</span>
+            <h3 class="step__title">Escribinos por WhatsApp</h3>
+            <p class="step__text">[[Contanos qué querés y para cuándo. Te confirmamos al toque.]]</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__number">3</span>
+            <h3 class="step__title">Retirás o te lo llevamos</h3>
+            <p class="step__text">[[Retiro por [[DIRECCIÓN]] o entrega a domicilio en las zonas de reparto.]]</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ==================================================
+         DÓNDE ENCONTRARNOS
+         ================================================== -->
+    <section class="section donde" id="donde">
+      <div class="container">
+        <p class="section__eyebrow reveal">Dónde encontrarnos</p>
+        <h2 class="section__title reveal">Estamos en Bahía Blanca</h2>
+
+        <div class="donde__grid">
+          <div class="donde__info reveal">
+            <div class="donde__item">
+              <h3 class="donde__label">📍 Dirección</h3>
+              <p>[[DIRECCIÓN]]</p>
+            </div>
+            <div class="donde__item">
+              <h3 class="donde__label">🕐 Horarios</h3>
+              <p>[[HORARIOS — ej: Lunes a sábados de 9 a 13 y de 16 a 20]]</p>
+            </div>
+            <div class="donde__item">
+              <h3 class="donde__label">🛵 Zonas de entrega</h3>
+              <p>[[Centro, Universitario, Napostá y alrededores. Consultá por otras zonas.]]</p>
+            </div>
+          </div>
+
+          <!-- REEMPLAZAR: cambiar el "src" del iframe por el embed real del local.
+               En Google Maps: buscar la dirección → Compartir → Insertar un mapa → copiar el src. -->
+          <div class="donde__map reveal">
+            <iframe
+              src="https://www.google.com/maps?q=Bah%C3%ADa+Blanca,+Buenos+Aires,+Argentina&z=13&output=embed"
+              width="100%"
+              height="100%"
+              style="border:0;"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Mapa de ubicación en Bahía Blanca">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================================================
+       CONTACTO / FOOTER
+       ================================================== -->
+  <footer class="footer" id="contacto">
+    <div class="container">
+      <h2 class="footer__title reveal">¿Se te antojó? Escribinos</h2>
+      <p class="footer__lead reveal">[[Respondemos rápido. Encargá hoy y mañana tenés chipá calentito.]]</p>
+
+      <div class="footer__links reveal">
+        <a href="#" class="footer__link js-wa-link">
+          <!-- Ícono WhatsApp (SVG inline) -->
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.074-.149-.668-1.612-.916-2.207-.242-.579-.487-.5-.668-.51l-.571-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+          <span class="js-wa-number">[[+54 9 291 XXX-XXXX]]</span>
+        </a>
+
+        <a href="#" class="footer__link js-ig-link" target="_blank" rel="noopener">
+          <!-- Ícono Instagram (SVG inline) -->
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          <span class="js-ig-user">[[@usuario]]</span>
+        </a>
+
+        <a href="#" class="footer__link js-mail-link">
+          <!-- Ícono Mail (SVG inline) -->
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+          <span class="js-mail-text">[[hola@ejemplo.com]]</span>
+        </a>
+      </div>
+
+      <div class="footer__bottom reveal">
+        <p>© <span class="js-year">2026</span> <span class="js-site-name">[[NOMBRE DEL EMPRENDIMIENTO]]</span> · Chipá casero en Bahía Blanca, Argentina</p>
+        <p class="footer__credits">[[Hecho con 💛 — créditos del desarrollador acá]]</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================================================
+       BOTÓN FLOTANTE DE WHATSAPP
+       ================================================== -->
+  <a href="#" class="wa-float js-wa-link" id="waFloat" aria-label="Pedir por WhatsApp">
+    <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.074-.149-.668-1.612-.916-2.207-.242-.579-.487-.5-.668-.51l-.571-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>

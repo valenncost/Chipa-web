@@ -1,0 +1,782 @@
+/* ==========================================================================
+   LANDING CHIPÁ — styles.css
+   Orden: variables → base → utilidades → header → hero → secciones →
+   producto → precios → cómo comprar → dónde → footer → botón flotante →
+   animaciones → responsive → reduced motion
+   ========================================================================== */
+
+/* ==========================================================================
+   1. Variables
+   ========================================================================== */
+:root {
+  /* Paleta */
+  --amarillo: #F2C14E;
+  --amarillo-claro: #FFE9A8;
+  --crema: #FFFCF5;
+  --marron: #3A2A1B;
+  --marron-suave: #7A6652;
+  --blanco: #FFFFFF;
+  --verde-wa: #25D366;
+  --verde-wa-oscuro: #1DA851;
+
+  /* Tipografía */
+  --font-titulos: "Fraunces", Georgia, serif;
+  --font-cuerpo: "Outfit", -apple-system, "Segoe UI", sans-serif;
+
+  /* Sombras (cálidas, nunca negras duras) */
+  --sombra-suave: 0 4px 16px rgba(58, 42, 27, 0.08);
+  --sombra-media: 0 10px 28px rgba(58, 42, 27, 0.14);
+
+  /* Métricas */
+  --radio: 20px;
+  --radio-chico: 14px;
+  --ancho-max: 1100px;
+  --padding-seccion: 96px;
+  --alto-header: 72px;
+
+  /* Animación */
+  --ease-suave: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ==========================================================================
+   2. Base
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--alto-header) + 16px);
+}
+
+body {
+  font-family: var(--font-cuerpo);
+  font-weight: 400;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--marron);
+  background-color: var(--crema);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img,
+iframe {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-titulos);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+/* ==========================================================================
+   3. Utilidades
+   ========================================================================== */
+.container {
+  max-width: var(--ancho-max);
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.section {
+  padding-block: var(--padding-seccion);
+}
+
+.section__eyebrow {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--marron-suave);
+  margin-bottom: 12px;
+}
+
+.section__title {
+  font-size: clamp(1.9rem, 4vw, 2.75rem);
+  margin-bottom: 16px;
+  max-width: 20ch;
+}
+
+.section__lead {
+  color: var(--marron-suave);
+  max-width: 55ch;
+  margin-bottom: 48px;
+}
+
+/* --- Botones --- */
+.btn {
+  display: inline-block;
+  font-family: var(--font-cuerpo);
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 14px 28px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  text-align: center;
+  transition: transform 250ms var(--ease-suave), filter 250ms var(--ease-suave),
+    box-shadow 250ms var(--ease-suave), background-color 250ms var(--ease-suave);
+}
+
+.btn:hover,
+.btn:focus-visible {
+  transform: scale(1.02);
+  filter: brightness(1.06);
+}
+
+.btn--primary {
+  background-color: var(--amarillo);
+  color: var(--marron);
+  box-shadow: var(--sombra-suave);
+}
+
+.btn--secondary {
+  border-color: var(--marron);
+  color: var(--marron);
+  background-color: transparent;
+}
+
+.btn--secondary:hover,
+.btn--secondary:focus-visible {
+  background-color: var(--amarillo-claro);
+  filter: none;
+}
+
+.btn--dark {
+  background-color: var(--marron);
+  color: var(--crema);
+}
+
+.btn--small {
+  padding: 10px 20px;
+  font-size: 0.9rem;
+}
+
+.btn--block {
+  display: block;
+  width: 100%;
+}
+
+/* --- Placeholder de imágenes ---
+   Cuando lleguen las fotos reales, reemplazar el <div class="img-placeholder">
+   por un <img> con la misma clase de aspecto. */
+.img-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  background: linear-gradient(135deg, var(--amarillo-claro), var(--amarillo));
+  border: 2px dashed var(--marron-suave);
+  border-radius: var(--radio);
+  color: var(--marron);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.img-placeholder--hero {
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  border-radius: 28px;
+}
+
+/* ==========================================================================
+   4. Header sticky
+   ========================================================================== */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: var(--alto-header);
+  background-color: transparent;
+  transition: background-color 300ms ease, box-shadow 300ms ease,
+    backdrop-filter 300ms ease;
+}
+
+/* Estado al scrollear (lo agrega script.js) */
+.header--scrolled {
+  background-color: rgba(255, 252, 245, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--sombra-suave);
+}
+
+.header__inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.header__logo {
+  font-family: var(--font-titulos);
+  font-weight: 700;
+  font-size: 1.25rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.header__nav {
+  display: flex;
+  gap: 28px;
+}
+
+.header__nav a {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--marron-suave);
+  transition: color 200ms ease;
+}
+
+.header__nav a:hover,
+.header__nav a:focus-visible {
+  color: var(--marron);
+}
+
+/* ==========================================================================
+   5. Hero
+   ========================================================================== */
+.hero {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding-block: calc(var(--alto-header) + 48px) 64px;
+  background:
+    radial-gradient(ellipse 60% 50% at 85% 20%, rgba(255, 233, 168, 0.55), transparent),
+    var(--crema);
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 64px;
+}
+
+.hero__title {
+  font-size: clamp(2.4rem, 5.5vw, 3.8rem);
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.hero__highlight {
+  background: linear-gradient(transparent 62%, var(--amarillo) 62%);
+  padding-inline: 2px;
+}
+
+.hero__subtitle {
+  font-size: 1.15rem;
+  color: var(--marron-suave);
+  max-width: 46ch;
+  margin-bottom: 36px;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* Fade-in escalonado al cargar */
+.hero__title,
+.hero__subtitle,
+.hero__actions,
+.hero__photo {
+  opacity: 0;
+  transform: translateY(24px);
+  animation: hero-in 700ms var(--ease-suave) forwards;
+}
+
+.hero__subtitle { animation-delay: 120ms; }
+.hero__actions  { animation-delay: 240ms; }
+.hero__photo    { animation-delay: 320ms; }
+
+@keyframes hero-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   6. Cards genéricas (producto + precios)
+   ========================================================================== */
+.cards-grid {
+  display: grid;
+  gap: 24px;
+}
+
+.cards-grid--4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.cards-grid--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.card {
+  background-color: var(--blanco);
+  border-radius: var(--radio);
+  padding: 32px 28px;
+  box-shadow: var(--sombra-suave);
+  transition: transform 250ms var(--ease-suave), box-shadow 250ms var(--ease-suave);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra-media);
+}
+
+.card__icon {
+  display: inline-block;
+  font-size: 2rem;
+  margin-bottom: 16px;
+}
+
+.card__title {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+.card__text {
+  font-size: 0.95rem;
+  color: var(--marron-suave);
+}
+
+/* ==========================================================================
+   7. Precios
+   ========================================================================== */
+.price-card {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding-top: 40px;
+}
+
+.price-card__tag {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--marron);
+  color: var(--crema);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.price-card--featured {
+  background-color: var(--amarillo);
+  box-shadow: var(--sombra-media);
+}
+
+.price-card--featured .price-card__features li,
+.price-card--featured .price-card__name {
+  color: var(--marron);
+}
+
+.price-card__name {
+  font-size: 1.25rem;
+  margin-bottom: 8px;
+}
+
+.price-card__price {
+  font-family: var(--font-titulos);
+  font-size: 2.6rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.price-card__features {
+  flex: 1;
+  margin-bottom: 28px;
+  display: grid;
+  gap: 10px;
+}
+
+.price-card__features li {
+  font-size: 0.95rem;
+  color: var(--marron-suave);
+  padding-left: 26px;
+  position: relative;
+}
+
+.price-card__features li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   8. Cómo comprar (timeline de pasos)
+   ========================================================================== */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  counter-reset: paso;
+  position: relative;
+}
+
+/* Línea horizontal que une los pasos en desktop */
+.steps::before {
+  content: "";
+  position: absolute;
+  top: 28px;
+  left: 12%;
+  right: 12%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--amarillo), var(--amarillo-claro));
+}
+
+.step {
+  text-align: center;
+  position: relative;
+}
+
+.step__number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: var(--amarillo);
+  color: var(--marron);
+  font-family: var(--font-titulos);
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  box-shadow: var(--sombra-suave);
+  position: relative;
+  z-index: 1;
+}
+
+.step__title {
+  font-size: 1.15rem;
+  margin-bottom: 8px;
+}
+
+.step__text {
+  font-size: 0.95rem;
+  color: var(--marron-suave);
+  max-width: 30ch;
+  margin-inline: auto;
+}
+
+/* ==========================================================================
+   9. Dónde encontrarnos
+   ========================================================================== */
+.donde__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 48px;
+  align-items: stretch;
+}
+
+.donde__info {
+  display: grid;
+  gap: 28px;
+  align-content: start;
+}
+
+.donde__label {
+  font-family: var(--font-cuerpo);
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.donde__item p {
+  color: var(--marron-suave);
+}
+
+.donde__map {
+  border-radius: var(--radio);
+  overflow: hidden;
+  box-shadow: var(--sombra-suave);
+  min-height: 360px;
+}
+
+.donde__map iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+}
+
+/* ==========================================================================
+   10. Footer / Contacto
+   ========================================================================== */
+.footer {
+  background-color: var(--marron);
+  color: var(--crema);
+  padding-block: var(--padding-seccion) 32px;
+}
+
+.footer__title {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  margin-bottom: 12px;
+}
+
+.footer__lead {
+  color: rgba(255, 252, 245, 0.7);
+  margin-bottom: 48px;
+  max-width: 50ch;
+}
+
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 40px;
+  margin-bottom: 72px;
+}
+
+.footer__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 500;
+  color: var(--crema);
+  transition: color 200ms ease;
+}
+
+.footer__link:hover,
+.footer__link:focus-visible {
+  color: var(--amarillo);
+}
+
+.footer__bottom {
+  border-top: 1px solid rgba(255, 252, 245, 0.15);
+  padding-top: 24px;
+  font-size: 0.85rem;
+  color: rgba(255, 252, 245, 0.6);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   11. Botón flotante de WhatsApp
+   ========================================================================== */
+.wa-float {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 90;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: var(--verde-wa);
+  color: var(--blanco);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(58, 42, 27, 0.25);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 400ms var(--ease-suave), transform 400ms var(--ease-suave),
+    visibility 400ms, background-color 200ms ease;
+}
+
+/* Estado visible (lo agrega script.js al pasar 300px de scroll) */
+.wa-float--visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.wa-float:hover,
+.wa-float:focus-visible {
+  background-color: var(--verde-wa-oscuro);
+}
+
+/* ==========================================================================
+   12. Scroll reveal (estados; el observer está en script.js)
+   ========================================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 600ms var(--ease-suave), transform 600ms var(--ease-suave);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   13. Responsive
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .cards-grid--4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --padding-seccion: 64px;
+  }
+
+  /* Nav de anclas oculta en mobile: el header queda logo + CTA */
+  .header__nav {
+    display: none;
+  }
+
+  .hero {
+    min-height: auto;
+    padding-top: calc(var(--alto-header) + 40px);
+  }
+
+  .hero__inner {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .hero__photo {
+    max-width: 480px;
+    margin-inline: auto;
+  }
+
+  .cards-grid--3 {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  /* Timeline pasa a vertical */
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 48px;
+    justify-items: start;
+  }
+
+  .steps::before {
+    top: 8%;
+    bottom: 8%;
+    left: 27px;
+    right: auto;
+    width: 2px;
+    height: auto;
+    background: linear-gradient(180deg, var(--amarillo), var(--amarillo-claro));
+  }
+
+  .step {
+    text-align: left;
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    column-gap: 20px;
+  }
+
+  .step__number {
+    grid-row: 1 / 3;
+    margin-bottom: 0;
+  }
+
+  .step__text {
+    margin-inline: 0;
+    max-width: none;
+  }
+
+  .step__title {
+    align-self: center;
+  }
+
+  .donde__grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .footer__links {
+    flex-direction: column;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cards-grid--4 {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+  }
+
+  .btn--small {
+    padding: 10px 16px;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+
+  .header__logo {
+    font-size: 1.05rem;
+  }
+
+  .wa-float {
+    bottom: 16px;
+    right: 16px;
+  }
+}
+
+/* ==========================================================================
+   14. Reduced motion — desactiva todas las animaciones
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.01ms;
+  }
+
+  .hero__title,
+  .hero__subtitle,
+  .hero__actions,
+  .hero__photo,
+  .reveal {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .wa-float {
+    transform: none;
+  }
+}
